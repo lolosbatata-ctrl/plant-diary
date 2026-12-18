@@ -1,22 +1,24 @@
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import PlantCard from '@/components/PlantCard';
+import { usePlants } from '@/context/PlantsContext';
 import { needsWater } from '@/lib/plants';
-import { Plant } from '@/types';
-
-const DAY = 24 * 60 * 60 * 1000;
-
-// Temporary demo data. We replace it with saved data in a later step.
-const DEMO_PLANTS: Plant[] = [
-  { id: '1', name: 'Basil', place: 'Bedroom window', everyDays: 2, lastWatered: Date.now() - 5 * DAY },
-  { id: '2', name: 'Cactus', place: 'Desk', everyDays: 14, lastWatered: Date.now() - 3 * DAY },
-];
 
 export default function Index() {
+  const { plants, loaded } = usePlants();
+
+  if (!loaded) {
+    return (
+      <View style={styles.screen}>
+        <Text>Loading…</Text>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.screen}>
       <FlatList
-        data={DEMO_PLANTS}
+        data={plants}
         keyExtractor={(plant) => plant.id}
         renderItem={({ item }) => (
           <PlantCard name={item.name} place={item.place} thirsty={needsWater(item)} photoUri={item.photoUri} />
