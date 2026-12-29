@@ -1,4 +1,5 @@
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { Link } from 'expo-router';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import PlantCard from '@/components/PlantCard';
 import { usePlants } from '@/context/PlantsContext';
@@ -17,6 +18,12 @@ export default function Index() {
 
   return (
     <View style={styles.screen}>
+      <Link href="/add" asChild>
+        <Pressable style={styles.button}>
+          <Text style={styles.buttonText}>+ Add a plant</Text>
+        </Pressable>
+      </Link>
+
       <FlatList
         data={plants}
         keyExtractor={(plant) => plant.id}
@@ -32,6 +39,8 @@ export default function Index() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, padding: 16, backgroundColor: '#f3f4f6' },
+  button: { backgroundColor: '#16a34a', borderRadius: 8, padding: 14, alignItems: 'center', marginBottom: 16 },
+  buttonText: { color: '#ffffff', fontWeight: '600', fontSize: 16 },
   separator: { height: 10 },
   empty: { textAlign: 'center', color: '#6b7280', marginTop: 40 },
 });
