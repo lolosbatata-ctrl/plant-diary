@@ -1,56 +1,36 @@
-# Welcome to your Expo app 👋
+# Plant Diary
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile app (Expo + React Native) to keep a diary of your plants: their photo, their place and the date of their last watering, so you never forget to water them.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **My plants**: list of the plants with photo, name and place. Plants that need water show "Needs water" and come first. A message is shown when the list is empty.
+- **Add a plant**: name, place, watering frequency (every N days) and a photo from the camera or the gallery. The form refuses an empty name or place, and a refused camera permission shows a message without stopping the app.
+- **Plant page**: photo and details, a **Watered today** button, **Share** and **Remove** (with confirmation).
+- Plants are saved on the phone (AsyncStorage) and are still there when the app is reopened.
 
-   ```bash
-   npm install
-   ```
+## Screenshots
 
-2. Start the app
+TODO: add 2 or 3 screenshots here, for example `![My plants](screenshots/home.png)`
 
-   ```bash
-   npx expo start
-   ```
+## Video demonstration
 
-In the output, you'll find options to open the app in a
+TODO: add the link to the 2-3 minute video (unlisted YouTube or Google Drive).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Installation
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+git clone https://github.com/lolosbatata-ctrl/plant-diary.git
+cd plant-diary
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Then press `a` for the Android emulator or `w` for the browser.
 
-### Other setup steps
+## Code overview
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `src/context/PlantsContext.tsx`: the list of plants shared by all screens, saved and loaded with AsyncStorage
+- `src/lib/plants.ts`: the rule that decides if a plant needs water
+- `src/components/PlantCard.tsx`: the card shown in the list (typed props)
+- `src/app/index.tsx`, `add.tsx`, `plant/[id].tsx`: the three screens
