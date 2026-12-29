@@ -16,6 +16,8 @@ export default function Index() {
     );
   }
 
+  const sorted = [...plants].sort((a, b) => Number(needsWater(b)) - Number(needsWater(a)));
+
   return (
     <View style={styles.screen}>
       <Link href="/add" asChild>
@@ -25,7 +27,7 @@ export default function Index() {
       </Link>
 
       <FlatList
-        data={plants}
+        data={sorted}
         keyExtractor={(plant) => plant.id}
         renderItem={({ item }) => (
           <Link href={{ pathname: '/plant/[id]', params: { id: item.id } }} asChild>
