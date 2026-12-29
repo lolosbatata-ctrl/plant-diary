@@ -28,7 +28,11 @@ export default function Index() {
         data={plants}
         keyExtractor={(plant) => plant.id}
         renderItem={({ item }) => (
-          <PlantCard name={item.name} place={item.place} thirsty={needsWater(item)} photoUri={item.photoUri} />
+          <Link href={{ pathname: '/plant/[id]', params: { id: item.id } }} asChild>
+            <Pressable>
+              <PlantCard name={item.name} place={item.place} thirsty={needsWater(item)} photoUri={item.photoUri} />
+            </Pressable>
+          </Link>
         )}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
         ListEmptyComponent={<Text style={styles.empty}>No plants yet. Add your first one!</Text>}
